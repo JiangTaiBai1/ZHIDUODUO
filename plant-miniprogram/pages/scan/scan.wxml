@@ -1,0 +1,74 @@
+<view class="page">
+	<view class="card">
+		<view class="title">对准植物进行拍照识别</view>
+		<view class="camera-wrap">
+			<camera id="camera" mode="normal" device-position="back" flash="off" binderror="onCameraError" class="camera"></camera>
+		</view>
+		<view class="btn-row">
+			<button type="primary" bindtap="takePhoto">拍照并识别</button>
+			<button bindtap="chooseFromAlbum">从相册选择</button>
+		</view>
+	</view>
+
+	<view wx:if="{{preview}}" class="card">
+		<view class="title">预览</view>
+		<image mode="aspectFill" class="preview" src="{{preview}}"></image>
+	</view>
+
+	<view class="card" wx:if="{{loading}}">
+		<view class="loading">识别中，请稍候…</view>
+	</view>
+
+	<view class="card" wx:if="{{error}}">
+		<view class="error">{{error}}</view>
+	</view>
+
+	<view class="card" wx:if="{{results.length}}">
+		<view class="title">识别候选</view>
+		<block wx:for="{{results}}" wx:key="index">
+			<view class="item">
+						<view class="row">
+							<text class="name">{{item.name}}</text>
+							<text class="score">{{item.probabilityStr}}</text>
+						</view>
+				<view class="baike" wx:if="{{item.baike && item.baike.description}}">{{item.baike.description}}</view>
+				<view class="ops">
+					<button size="mini" bindtap="onSearchLocal" data-name="{{item.name}}">在本地库搜索</button>
+					<button size="mini" type="default" bindtap="onRescan" data-name="{{item.name}}">再次检索</button>
+				</view>
+			</view>
+		</block>
+	</view>
+
+	<view class="card" wx:if="{{local.length}}">
+		<view class="title">本地匹配</view>
+		<block wx:for="{{local}}" wx:key="id">
+			<view class="local-item" bindtap="goDetail" data-id="{{item.id}}">
+				<image class="thumb" src="{{item.thumb}}"></image>
+				<view class="info">
+					<view class="n">{{item.name}}</view>
+					<view class="c">{{item.sub_category_name || item.main_category_name || '未分类'}} </view>
+				</view>
+				<button size="mini" bindtap="goDetail" data-id="{{item.id}}">查看</button>
+			</view>
+		</block>
+	</view>
+
+	<view class="card" wx:if="{{history.length}}">
+		<view class="title row">
+			<text>识别历史</text>
+			<button size="mini" type="warn" bindtap="onClearHistory">清空</button>
+		</view>
+		<block wx:for="{{history}}" wx:key="name">
+			<view class="hist-item">
+				<view class="h-name">{{item.name}}</view>
+				<view class="h-ts">{{item.displayTs}}</view>
+				<button size="mini" bindtap="onRescan" data-name="{{item.name}}">再次检索</button>
+			</view>
+		</block>
+	</view>
+
+	<view class="tips">
+		拍摄时尽量保证光线充足、对准叶片/花朵，背景简洁更利于识别。
+	</view>
+</view>

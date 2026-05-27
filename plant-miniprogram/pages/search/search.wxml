@@ -1,0 +1,17 @@
+<view class="page">
+	<view class="bar">
+		<input placeholder="输入植物名称关键词" value="{{q}}" bindinput="onInput" confirm-type="search" bindconfirm="onSearch"/>
+		<button bindtap="onSearch">搜索</button>
+	</view>
+	<view class="list">
+		<block wx:for="{{list}}" wx:key="id">
+			<view class="item" bindtap="goDetail" data-id="{{item.id}}">
+				<image class="thumb" src="{{item.thumb}}"></image>
+				<view class="info">
+					<view class="n">{{item.name}}</view>
+					<view class="c">{{item.sub_category_name || item.main_category_name || '未分类'}}</view>
+				</view>
+			</view>
+		</block>
+	</view>
+</view>

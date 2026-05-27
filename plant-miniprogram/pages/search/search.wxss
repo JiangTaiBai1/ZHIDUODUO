@@ -1,0 +1,8 @@
+.page{padding:12px}
+.bar{display:flex;gap:8px}
+.bar input{flex:1;border:1px solid #e4f0e8;border-radius:8px;padding:8px}
+.list{margin-top:12px}
+.item{display:flex;gap:8px;border:1px solid #e4f0e8;border-radius:10px;padding:8px;margin-bottom:8px}
+.thumb{width:64px;height:48px;border-radius:8px;background:#eee}
+.n{font-weight:600;color:#2f4f4f}
+.c{color:#6B8E7A;font-size:12px;margin-top:2px}

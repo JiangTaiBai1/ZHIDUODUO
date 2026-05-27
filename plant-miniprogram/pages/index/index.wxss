@@ -1,0 +1,44 @@
+.page{padding:16px;background:#f5f7f6;min-height:100vh}
+.header{padding:12px 0}
+.logo{font-size:22px;color:#2e8b57;font-weight:700}
+.slogan{color:#6B8E7A;font-size:12px;margin-top:4px}
+.search-box{display:flex;gap:8px;align-items:center}
+.search-box input{flex:1;border:1px solid #e4f0e8;border-radius:8px;padding:8px}
+
+/* 通用卡片 */
+.card{background:#fff;border-radius:12px;padding:12px;margin:12px 0;box-shadow:0 4px 12px rgba(60,81,72,.08)}
+.title{font-weight:700;color:#2f4f4f;margin-bottom:8px}
+
+/* 新闻轮播 */
+.news-slide{height:80px;display:flex;flex-direction:column;justify-content:center;padding:8px 12px}
+.news-title{color:#2f4f4f;font-weight:600;font-size:14px}
+.news-date{color:#6B8E7A;font-size:12px;margin-top:4px}
+
+/* 主分类标签 */
+.main-cats{white-space:nowrap;margin:12px 0}
+.chip{display:inline-block;margin-right:8px;padding:6px 10px;border-radius:999px;border:1px solid #e4f0e8;color:#3A6B54;background:#fff}
+.chip.active{background:#eaf3ea;border-color:#a8d5b8;color:#2e8b57}
+
+/* 二级分类行与卡片 */
+.row-block{margin:12px 0}
+.row-title{display:flex;justify-content:space-between;align-items:center;color:#2f4f4f;font-weight:600;margin-bottom:6px}
+.row-title .more{color:#6B8E7A;font-size:12px}
+.h-scroll{white-space:nowrap}
+.plant-card{display:inline-block;width:140px;margin-right:10px;background:#fff;border:1px solid #e4f0e8;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(60,81,72,.06)}
+.plant-thumb{width:100%;height:90px;background:#eee}
+.plant-name{font-weight:600;color:#2f4f4f;padding:8px 8px 2px;font-size:14px}
+.plant-meta{color:#6B8E7A;font-size:12px;padding:0 8px 8px}
+
+/* 最近浏览 */
+.recent-card{display:inline-block;width:110px;margin-right:8px}
+.recent-thumb{width:110px;height:80px;border-radius:8px;background:#eee}
+.recent-name{font-size:12px;color:#2f4f4f;margin-top:4px}
+
+/* 横向无缝滚动（植被预览） */
+.h-marquee{overflow:hidden;white-space:nowrap}
+.h-track{display:inline-flex;animation:rowMarquee 30s linear infinite;will-change:transform}
+.h-track.paused{animation-play-state:paused}
+@keyframes rowMarquee{
+	0%{transform:translateX(0)}
+	100%{transform:translateX(-50%)}
+}

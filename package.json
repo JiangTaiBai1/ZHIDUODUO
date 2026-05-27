@@ -1,0 +1,20 @@
+{
+  "name": "zhi-duo-duo-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "plant-exspress",
+    "plant-vue"
+  ],
+  "scripts": {
+    "web": "wait-on tcp:3001 && npm run dev:open -w plant-vue",
+    "dev": "concurrently -n server,web -c \"yellow.bold\",\"cyan.bold\" \"npm run dev -w plant-exspress\" \"npm run web\"",
+    "start": "npm run start -w plant-exspress",
+    "build": "npm run build -w plant-vue",
+    "postinstall": "echo Workspaces installed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "wait-on": "^7.2.0"
+  }
+}

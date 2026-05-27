@@ -1,0 +1,11 @@
+<view class="page" wx:if="{{plant}}">
+	<view class="name">{{plant.name || '未命名植物'}}</view>
+	<view class="latin" wx:if="{{plant.latin_name}}">{{plant.latin_name}}</view>
+	<view class="meta">
+		<text class="chip">{{plant.main_category_name || '未分类'}}</text>
+		<text class="chip" wx:if="{{plant.sub_category_name}}">{{plant.sub_category_name}}</text>
+		<text class="chip" wx:if="{{plant.third_category_name}}">{{plant.third_category_name}}</text>
+	</view>
+	<view class="desc" wx:if="{{plant.description}}">{{plant.description}}</view>
+	<view class="habitat" wx:if="{{plant.distribution}}">分布：{{plant.distribution}}</view>
+</view>

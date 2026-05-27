@@ -1,0 +1,75 @@
+<view class="page">
+	<view class="header">
+		<view class="logo">植多多</view>
+		<view class="slogan">探索植物世界 · 守护绿色家园</view>
+	</view>
+	<view class="search-box">
+		<input placeholder="搜索植物名称/类别/关键词…" bindinput="onInput" confirm-type="search" bindconfirm="onSearch"/>
+		<button type="primary" bindtap="onSearch">搜索</button>
+		<button bindtap="goScan">扫一扫识别</button>
+	</view>
+
+	<!-- 新闻轮播 -->
+	<view class="card" wx:if="{{newsList.length}}">
+		<view class="title">新闻速览</view>
+		<swiper autoplay="true" circular="true" interval="5000" indicator-dots="true">
+			<block wx:for="{{newsList}}" wx:key="id">
+				<swiper-item>
+					<view class="news-slide" data-url="{{item.url}}" bindtap="copyNewsLink">
+						<view class="news-title">{{item.title}}</view>
+						<view class="news-date">{{item.publish_time}}</view>
+					</view>
+				</swiper-item>
+			</block>
+		</swiper>
+	</view>
+
+	<!-- 主分类切换 -->
+	<scroll-view scroll-x class="main-cats" wx:if="{{mainCategories.length}}">
+		<view class="chip {{index===activeMainIndex?'active':''}}" wx:for="{{mainCategories}}" wx:key="id" data-index="{{index}}" bindtap="onSelectMain">{{item.name}}</view>
+	</scroll-view>
+
+	<!-- 四行二级分类卡片 -->
+	<block wx:for="{{rows}}" wx:key="id">
+		<view class="row-block">
+			<view class="row-title">
+				<text>{{item.title}}</text>
+				<text class="more" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="onViewMore">查看更多 »</text>
+			</view>
+			<view class="h-marquee" catchtouchstart="pauseRowAuto" catchtouchend="resumeRowAuto">
+				<view class="h-track {{_rowAutoPaused?'paused':''}}" style="animation-duration: {{item.animDuration}}s;">
+					<block wx:for="{{item.plants}}" wx:key="id">
+						<view class="plant-card" data-id="{{item.id}}" bindtap="goDetail">
+							<image class="plant-thumb" mode="aspectFill" src="{{item.thumb}}"></image>
+							<view class="plant-name">{{item.name}}</view>
+							<view class="plant-meta">{{item.sub_category_name || '未分类'}}
+							</view>
+						</view>
+					</block>
+					<!-- 复制一份实现无缝滚动 -->
+					<block wx:for="{{item.plants}}" wx:key="id-copy">
+						<view class="plant-card" data-id="{{item.id}}" bindtap="goDetail">
+							<image class="plant-thumb" mode="aspectFill" src="{{item.thumb}}"></image>
+							<view class="plant-name">{{item.name}}</view>
+							<view class="plant-meta">{{item.sub_category_name || '未分类'}}
+							</view>
+						</view>
+					</block>
+				</view>
+			</view>
+		</view>
+	</block>
+
+	<!-- 最近浏览 -->
+	<view class="card" wx:if="{{recent.length}}">
+		<view class="title">最近浏览</view>
+		<scroll-view scroll-x class="h-scroll">
+			<block wx:for="{{recent}}" wx:key="id">
+				<view class="recent-card" data-id="{{item.id}}" bindtap="goDetail">
+					<image class="recent-thumb" src="{{item.thumb}}" mode="aspectFill"></image>
+					<view class="recent-name">{{item.name}}</view>
+				</view>
+			</block>
+		</scroll-view>
+	</view>
+</view>
