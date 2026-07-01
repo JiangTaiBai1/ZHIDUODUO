@@ -20,7 +20,7 @@ if [ "$EUID" -ne 0 ]; then
 fi
 
 # 配置变量
-PROJECT_DIR="/var/www/zhi-duo-duo"
+PROJECT_DIR="/www/wwwroot/zhi-duo-duo"
 DB_NAME="gms"
 DB_USER="plant_user"
 DB_PASSWORD="your_password_here"  # 请修改为实际密码
@@ -67,14 +67,9 @@ install_mysql() {
         echo "MySQL已安装"
     else
         echo "安装MySQL..."
-        apt update
-        apt install -y mysql-server
-        systemctl start mysql
-        systemctl enable mysql
-        
-        # 配置MySQL安全设置
-        echo "配置MySQL安全设置..."
-        mysql_secure_installation
+        yum install -y mysql-server
+        systemctl start mysqld
+        systemctl enable mysqld
         
         echo "MySQL安装完成"
     fi
@@ -88,8 +83,7 @@ install_nginx() {
         echo "Nginx已安装"
     else
         echo "安装Nginx..."
-        apt update
-        apt install -y nginx
+        yum install -y nginx
         systemctl start nginx
         systemctl enable nginx
         echo "Nginx安装完成"
@@ -184,7 +178,7 @@ configure_nginx() {
     print_step "配置Nginx"
     
     # 创建Nginx配置文件
-    cat > /etc/nginx/sites-available/zhi-duo-duo <<EOF
+    cat > /etc/nginx/conf.d/zhi-duo-duo.conf <<EOF
 server {
     listen 80;
     server_name _;
@@ -219,7 +213,7 @@ server {
 EOF
     
     # 启用配置
-    ln -sf /etc/nginx/sites-available/zhi-duo-duo /etc/nginx/sites-enabled/
+    # 宝塔面板使用 conf.d 目录，无需手动链接
     
     # 测试Nginx配置
     nginx -t
@@ -250,16 +244,23 @@ configure_pm2() {
 configure_firewall() {
     print_step "配置防火墙"
     
-    if command -v ufw &> /dev/null; then
+    if command -v firewall-cmd &> /dev/null; then
+        echo "配置firewalld防火墙..."
+        firewall-cmd --permanent --add-service=http
+        firewall-cmd --permanent --add-service=https
+        firewall-cmd --permanent --add-port=3001/tcp
+        firewall-cmd --reload
+        echo "防火墙配置完成"
+    elif command -v ufw &> /dev/null; then
         echo "配置UFW防火墙..."
-        ufw allow 22/tcp   # SSH
-        ufw allow 80/tcp   # HTTP
-        ufw allow 443/tcp  # HTTPS
-        ufw allow 3001/tcp # 后端API（可选）
+        ufw allow 22/tcp
+        ufw allow 80/tcp
+        ufw allow 443/tcp
+        ufw allow 3001/tcp
         ufw --force enable
         echo "防火墙配置完成"
     else
-        print_warning "未找到UFW，请手动配置防火墙"
+        print_warning "未找到防火墙工具，请手动配置安全组"
     fi
 }
 
@@ -267,12 +268,12 @@ configure_firewall() {
 main() {
     echo "开始部署植多多项目..."
     
-    # 检查是否为Ubuntu系统
-    if [ -f /etc/lsb-release ]; then
-        . /etc/lsb-release
-        echo "检测到系统: $DISTRIB_DESCRIPTION"
+    # 检测操作系统
+    if [ -f /etc/os-release ]; then
+        . /etc/os-release
+        echo "检测到系统: $PRETTY_NAME"
     else
-        print_warning "未检测到Ubuntu系统，某些步骤可能需要手动调整"
+        print_warning "未检测到系统信息，某些步骤可能需要手动调整"
     fi
     
     # 执行部署步骤
@@ -297,6 +298,7 @@ main() {
     echo "  查看PM2日志: pm2 logs"
     echo "  重启服务: pm2 restart all"
     echo "  查看Nginx状态: systemctl status nginx"
+  echo "  查看Nginx配置: nginx -t"
     echo "  查看Nginx日志: tail -f /var/log/nginx/access.log"
     echo ""
     echo "注意事项:"
